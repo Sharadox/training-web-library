@@ -4,7 +4,15 @@ The guide for any agent (or person) working in this repository. It is vendor-neu
 
 ## What it is for
 
-Zero-equipment training programs: exercises with animated movement drawings, sessions, progressions, a running ramp, checklists and training statistics.
+Generic, unbranded training logic for zero-equipment programs: the types of exercises, sessions, phases and records
+(the contract a program's content follows), `MovementFigure` (an SVG figure drawn from joint angles by forward
+kinematics, animated with SMIL, still poses side by side for reduced motion), the program calendar (`programWeek`,
+`programPhase`, `sessionsOn`, `doseFor`), checklist progress (`sessionProgress`, `isSessionDone`), the running ramp
+(`runningRamp`, `rampCheck`: rises above 10% over the previous normal week are flagged) and training statistics
+(`streak`, `sessionsPerWeek`, `completionRate`, `runTotals`, `bestAmount`, `painFlags`, `weeklyLoad`). Every function is
+pure; dates are `yyyy-mm-dd` strings with no time zone and "today" is an argument. Content (exercises, programs) lives
+in the site's own library, never here: this repository is public, so no personal data. The README has the angle
+convention, the segment lengths (standing hip height 54, floor at y 90) and the evidence notes.
 
 ## Layout
 
