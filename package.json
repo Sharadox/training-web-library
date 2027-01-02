@@ -7,7 +7,6 @@
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
-    "./documentation.json": "./documentation.json",
     "./*/type": {
       "sharadox-source": "./source/*/type.ts",
       "types": "./distribution/*/type.d.ts"
@@ -24,8 +23,7 @@
   "files": [
     "distribution",
     "LICENSE.md",
-    "source/license",
-    "documentation.json"
+    "source/license"
   ],
   "sideEffects": [
     "**/*.css"
@@ -47,13 +45,13 @@
   },
   "scripts": {
     "build": "library-build",
-    "lint": "eslint --max-warnings=0 . && documentation-generate --check",
+    "lint": "eslint --max-warnings=0 .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
-    "documentation:build": "documentation-generate",
+    "documentation:build": "typedoc",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
     "prepare": "turborepo-configuration library && (husky || true)"
   },
@@ -70,7 +68,7 @@
   },
   "devDependencies": {
     "@sharadox/es-lint-configuration-web-library": "^0.1.3",
-    "@sharadox/library-build-web-library": "0.4.1-development.70",
+    "@sharadox/library-build-web-library": "^0.2.1",
     "@sharadox/prettier-configuration-web-library": "^0.1.2",
     "@sharadox/turborepo-configuration-web-library": "^0.1.4",
     "@sharadox/type-script-configuration-web-library": "^0.2.3",
@@ -98,5 +96,5 @@
     "type": "git",
     "url": "git+https://github.com/Sharadox/training-web-library.git"
   },
-  "homepage": "https://sharadox.com/en/documentation/training-web-library"
+  "homepage": "https://github.com/Sharadox/training-web-library#readme"
 }
