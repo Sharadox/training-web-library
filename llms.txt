@@ -1,16 +1,9 @@
 # training-web-library
 
-> Zero-equipment training programs: exercise, session, phase and record types; MovementFigure (an SVG figure from joint angles, animated with SMIL, still poses for reduced motion); the program calendar; a running ramp checked against a 10% weekly ceiling; checklist progress; training statistics.
+> Zero-equipment training programs: exercises with animated movement drawings, sessions, progressions, a running ramp, checklists and training statistics.
 
 This file describes the repository itself, for language models and agents.
 
-- Package: @sharadox/training-web-library (public, open source). Imports by path: @sharadox/training-web-library/<module>, types at @sharadox/training-web-library/<module>/type.
-- Types (the contract for a program's content): exercise/type (Exercise), movement-figure/type (MovementFigure, Pose, Prop, Joint), program/type (Program, Phase, ProgramDay, Session, Block, Prescription, Dose, PerPhase), training-record/type (TrainingDay, SessionRecord, SetRecord, RunRecord). Texts are Translated<Locale> from @sharadox/internationalization-web-library/locale/type.
-- Figures: angles in degrees from straight down, counterclockwise facing right (90 forward, 180 up), absolute (not relative to the parent). Drawing 100 × 100, y down, floor at y 90. Segment lengths (segment-length): torso 26, neck 3, head radius 5, upper arm 13, forearm 12, thigh 18, shin 18, foot 6; STANDING_HIP_HEIGHT 54.
-- Figure modules: movement-figure (MovementFigure component), pose-point (posePoint), pose-interpolate (poseInterpolate), figure-frame (figureFrame), figure-path (figurePath), figure-prop (FigureProp), animated-path, animated-circle, drawing-number, figure-tone (SOFT_TONE), reduced-motion (useReducedMotion), segment-length.
-- Calendar modules: program-week (programWeek), program-phase (programPhase), sessions-on (sessionsOn), dose-for (doseFor), session-set (sessionSets), session-set-count (sessionSetCount), session-progress (sessionProgress, isSessionDone), day-plan (dayPlan), day-number, day-date, day-weekday, iso-week.
-- Running: running-ramp (runningRamp: planned running minutes per week), ramp-check (rampCheck: flags rises above 10% over the previous non-deload week; a cautious ceiling, evidence for the exact figure is weak: Buist 2008, Nielsen 2014).
-- Statistics (pure; dates yyyy-mm-dd; today is an argument): streak, sessions-per-week (sessionsPerWeek), completion-rate (completionRate), run-totals (runTotals), best-amount (bestAmount), pain-flags (painFlags), weekly-load (weeklyLoad, session-RPE).
 - Repository: https://github.com/Sharadox/training-web-library (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
 - Agents: AGENTS.md (purpose, layout, commands, rules, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
 - Commands: pnpm install, pnpm test:unit, pnpm build, pnpm lint, pnpm type-check, pnpm verify
